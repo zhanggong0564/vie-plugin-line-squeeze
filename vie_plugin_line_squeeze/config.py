@@ -19,3 +19,13 @@ class LineSqueezeConfig(SceneSettings):
     det_nc: int = Field(default=2, gt=0)
     det_conf_threshold: float = Field(default=0.5, ge=0, le=1)
     det_nms_threshold: float = Field(default=0.5, ge=0, le=1)
+
+
+def get_weight_paths() -> list[str]:
+    """列出当前场景部署需要的模型及元数据文件。"""
+    settings = LineSqueezeConfig()
+    return [
+        settings.det_model_path,
+        settings.ocr_model_path,
+        settings.ocr_metadata_path,
+    ]
