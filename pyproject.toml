@@ -12,6 +12,9 @@ dependencies = [
     "vie-framework>=2.0.1",
 ]
 
+[project.entry-points."vie.weights"]
+line_squeeze = "vie_plugin_line_squeeze.config:get_weight_paths"
+
 [project.entry-points."vie.plugins"]
 line_squeeze = "vie_plugin_line_squeeze.plugin"
 
