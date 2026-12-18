@@ -245,7 +245,9 @@ def test_business_post_process_builds_result(judge):
     # to_dict 输出形状不变，路由层无需再 isinstance 兜底
     out = ctx.result.to_dict()
     assert out["status"] == "true"
+    assert out["index"] == 0
     assert set(out.keys()) == {
+        "index",
         "status",
         "verdict",
         "detailList",
