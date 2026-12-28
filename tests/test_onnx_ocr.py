@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 import yaml
 
+from services.base import PaddleCtcTextRecognizer
 from services.inference import OnnxRuntimeOptions, OnnxRuntimeRunner, TensorInfo
-from vie_plugin_line_squeeze.ocr_models import LineSqueezeTextRecognizer
 
 
 CHARACTERS = ("0", "1", "2")
@@ -48,7 +48,9 @@ def test_recognizer_loads_metadata_and_uses_metadata_width(tmp_path):
     metadata = tmp_path / "inference.yml"
     _write_metadata(metadata)
     runner = RecordingRunner()
-    recognizer = LineSqueezeTextRecognizer(str(metadata), runner=runner)
+    recognizer = PaddleCtcTextRecognizer(
+        str(metadata), runner=runner, width_mode="fixed", validate_runner_input=True
+    )
     narrow = np.zeros((48, 64, 3), dtype=np.uint8)
     wide = np.zeros((96, 643, 3), dtype=np.uint8)
 
@@ -62,9 +64,11 @@ def test_recognizer_loads_metadata_and_uses_metadata_width(tmp_path):
 def test_recognizer_preprocess_matches_paddle_rec_resize(tmp_path):
     metadata = tmp_path / "inference.yml"
     _write_metadata(metadata)
-    recognizer = LineSqueezeTextRecognizer(
+    recognizer = PaddleCtcTextRecognizer(
         str(metadata),
         runner=RecordingRunner(),
+        width_mode="fixed",
+        validate_runner_input=True,
     )
     image = np.arange(96 * 643 * 3, dtype=np.uint8).reshape(96, 643, 3)
     resized = cv2.resize(image, (320, 48), interpolation=cv2.INTER_LINEAR)
@@ -111,9 +115,11 @@ def test_exported_onnx_matches_paddle_text_on_numeric_crops():
             require_cuda=False,
         ),
     )
-    onnx_model = LineSqueezeTextRecognizer(
+    onnx_model = PaddleCtcTextRecognizer(
         str(model_dir / "inference.yml"),
         runner=runner,
+        width_mode="fixed",
+        validate_runner_input=True,
     )
 
     assert [item.text for item in onnx_model.predict(crops)] == [
