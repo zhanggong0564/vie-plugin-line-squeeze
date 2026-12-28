@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from vie_plugin_line_squeeze.line_squeeze_detect import ProductType
+from vie_plugin_line_squeeze.rules import ProductType
 from vie_plugin_line_squeeze.response_docs import RESPONSE_EXAMPLES
 
 
