@@ -1,6 +1,5 @@
 """请求示例与插件实际解析、输入转换保持一致。"""
 
-import asyncio
 import copy
 
 import numpy as np
