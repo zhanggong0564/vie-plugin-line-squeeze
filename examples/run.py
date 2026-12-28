@@ -12,8 +12,12 @@ import json
 import cv2
 import numpy as np
 
-# 让示例在任意 cwd 下都能 import 框架（services/schemas 在仓库根，未作为包安装）
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")))
+# 让示例在任意 cwd 下都能 import 框架与插件，并定位仓库根下的 weights/
+PLUGIN_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+for _p in (REPO_ROOT, PLUGIN_ROOT):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import vie_plugin_line_squeeze.plugin  # noqa: E402,F401  触发 ScenarioRegistry 注册
 from services.scenario_registry import scenario_registry  # noqa: E402
@@ -21,13 +25,14 @@ from schemas.data_base import InputParamsBusiness  # noqa: E402
 
 
 def main():
-    image_path = sys.argv[1] if len(sys.argv) > 1 else "test.jpg"
+    image_path = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "test.jpg")
     product_model = sys.argv[2] if len(sys.argv) > 2 else "五路有熔丝盒有磁环"
     image = cv2.imread(image_path)
     if image is None:
         raise SystemExit(f"无法读取图片: {image_path}")
     h, w = image.shape[:2]
 
+    os.chdir(REPO_ROOT)
     detector = scenario_registry.create("line_squeeze")
     try:
         result = detector.detect(InputParamsBusiness(image=image, product_type=product_model))
