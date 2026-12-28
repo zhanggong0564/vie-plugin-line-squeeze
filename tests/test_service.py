@@ -86,7 +86,7 @@ def test_service_registers_initializes_yolo_and_closes_idempotently(monkeypatch)
         "services.inference.group.create_inference_runner",
         lambda spec, _opts, **_kw: det_runner if spec.model_role == "detection" else ocr_runner,
     )
-    monkeypatch.setattr(service, "LineSqueezeTextRecognizer", lambda path, runner: ocr_mock)
+    monkeypatch.setattr(service, "PaddleCtcTextRecognizer", lambda path, **kw: ocr_mock)
 
     assert scenario_registry.snapshot()["line_squeeze"] is service.LineSqueezeService
     svc = service.LineSqueezeService(_fake_settings())
@@ -109,7 +109,7 @@ def test_init_failure_rolls_back_created_runners(monkeypatch):
     )
     monkeypatch.setattr(
         service,
-        "LineSqueezeTextRecognizer",
+        "PaddleCtcTextRecognizer",
         MagicMock(side_effect=RuntimeError("ocr failed")),
     )
 
