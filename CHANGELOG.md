@@ -9,7 +9,7 @@
 
 ### 变更
 
-- 按 2.0 本地 ORT 分层架构重构为 `config` / `rules` / `ocr_models` / `service` / `plugin`：`LineSqueezeService` 直接使用框架 `YoloDetector` 替代手写 `RoiDet`，并通过 `ScenarioBase.load_runners` 托管检测与 OCR 双 runner 生命周期；移除旧 `business_logic.py` 与 `line_squeeze_detect.py`，框架依赖升级至 `vie-framework>=2.4.0`。
+- 按 2.0 本地 ORT 分层架构重构为 `config` / `rules` / `service` / `plugin`：`LineSqueezeService` 直接使用框架 `YoloDetector` 与 `PaddleCtcTextRecognizer`，并通过 `ScenarioBase.load_runners` 托管检测与 OCR 双 runner 生命周期；移除旧 `business_logic.py`、`line_squeeze_detect.py` 与重复的 `ocr_models.py`，框架依赖升级至 `vie-framework>=2.4.0`。
 - 修复 editable 安装触发 Cython 编译问题，并为 `LineSqueezeConfig.runner_models` 补充 Cython `ignored_types` 兼容。
 - 补充公共 MoM 结果中 index 默认为数字 0 的契约测试。
 - 通过 vie.weights 入口从场景配置提供部署所需的模型和元数据清单。
