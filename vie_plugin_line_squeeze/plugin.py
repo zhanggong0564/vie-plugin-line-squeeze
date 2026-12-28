@@ -3,11 +3,12 @@
 import numpy as np
 
 from routers.base_router import BaseRouter
-from schemas.inspection import InspectionVerdict
-from .response_docs import RESPONSE_EXAMPLES, RESPONSE_NOTES
 from schemas.data_base import InputParamsBusiness
+from schemas.inspection import InspectionVerdict
+
+from . import service  # noqa: F401  触发 ScenarioRegistry 注册
+from .response_docs import RESPONSE_EXAMPLES, RESPONSE_NOTES
 from .schemas import LineSqueezeRequest
-from . import business_logic  # noqa: F401  触发 ScenarioRegistry 注册
 
 
 class LineSqueezeRouter(BaseRouter):
@@ -20,9 +21,6 @@ class LineSqueezeRouter(BaseRouter):
         "modelParams": {"product_model": "五路有熔丝盒有磁环"},
     }
     request_document_notes = "modelParams.product_model 必填，须填写已配置的实际产品型号。"
-
-    def __init__(self, router_name, api_path, summary, description, detector_type, tag=None):
-        super().__init__(router_name, api_path, summary, description, detector_type, tag=tag)
 
     def request_schema(self, json_dict):
         return LineSqueezeRequest(**json_dict)
