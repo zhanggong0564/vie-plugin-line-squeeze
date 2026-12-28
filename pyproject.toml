@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vie-plugin-line-squeeze"
-version = "0.1.4"
+version = "0.2.0"
 description = "VIE 线路压缩检测插件"
 requires-python = ">=3.10"
 dependencies = [
     "PyYAML>=6.0,<7",
-    "vie-framework>=2.0.1",
+    "vie-framework>=2.4.0",
 ]
 
 [project.entry-points."vie.weights"]
