@@ -13,6 +13,7 @@ from services.base import (
     Detection,
     DetectionResult,
     OCRToken,
+    PaddleCtcTextRecognizer,
     region_box,
     xyxy_region,
 )
@@ -22,7 +23,6 @@ from services.vision.boxes import sort_boxes
 from utils import vision_logger
 
 from .config import LineSqueezeConfig
-from .ocr_models import LineSqueezeTextRecognizer
 from .rules import CLASS_NAMES, ProductType, check_infos
 
 
@@ -71,9 +71,11 @@ class LineSqueezeService(BusinessLogicBase):
                 iou_threshold=cfg.det_nms_threshold,
                 output_layout="BCN",
             )
-            self.ocr = LineSqueezeTextRecognizer(
+            self.ocr = PaddleCtcTextRecognizer(
                 cfg.ocr_metadata_path,
                 runner=runners["recognition"],
+                width_mode="fixed",
+                validate_runner_input=True,
             )
         except Exception as exc:
             vision_logger.error("line_squeeze 模型初始化失败: {}", exc)
